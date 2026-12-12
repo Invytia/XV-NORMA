@@ -39,7 +39,11 @@ body{font-family:'Montserrat',sans-serif;color:var(--texto);background:var(--blu
   background:linear-gradient(100deg,var(--oro-oscuro) 0%,var(--oro) 30%,#F3DC9A 50%,var(--oro) 70%,var(--oro-oscuro) 100%);
   background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
   animation:shine 5s linear infinite;
+  /* El recorte con background-clip cortaba los trazos largos de la letra cursiva: se amplía la caja */
+  display:inline-block;padding:.14em .3em .26em;line-height:1.35;overflow:visible;
 }
+.font-cursive.gold{padding:.18em .35em .32em;margin:-.1em -.2em}
+.cd .gold{padding:.05em .1em .1em;line-height:1.2}
 @keyframes shine{0%{background-position:200% 0}100%{background-position:-20% 0}}
 
 /* Entradas de sección */
@@ -126,7 +130,7 @@ input,select,textarea{font-family:inherit}
     <svg class="absolute sparkle" style="bottom:14%;right:20%;width:22px;color:var(--oro);animation-delay:-.6s" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
     <p class="rv blur font-name italic text-lg" style="color:var(--oro-oscuro);letter-spacing:.08em">Te invito a celebrar</p>
     <p class="rv blur font-cursive text-5xl mt-6 gold" style="transition-delay:.3s">Mis XV Años</p>
-    <h1 class="rv zoom font-cursive gold" style="font-size:clamp(5.5rem,26vw,9rem);line-height:1;margin:.1em 0;transition-delay:.7s">Norma</h1>
+    <h1 class="rv zoom font-cursive gold" style="font-size:clamp(5rem,24vw,8.5rem);line-height:1.35;margin:0;max-width:100%;transition-delay:.7s">Norma</h1>
     <div class="rv zoom divider mt-6" style="transition-delay:1.1s"></div>
     <p class="rv up font-name text-xl mt-6" style="transition-delay:1.3s">27 de Diciembre · 2026</p>
   </section>
