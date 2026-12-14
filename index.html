@@ -72,6 +72,19 @@ body{font-family:'Montserrat',sans-serif;color:var(--texto);background:var(--blu
 .btn-oro{background:linear-gradient(135deg,var(--oro-oscuro),var(--oro),var(--oro-claro));color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25);box-shadow:0 10px 25px rgba(122,90,28,.3)}
 .btn-line{border:1.5px solid var(--oro);color:var(--oro-oscuro);background:rgba(255,251,243,.6)}
 
+/* Foto de bienvenida tras el sobre */
+#foto{position:fixed;inset:0;z-index:90;background:#000;opacity:0;visibility:hidden;overflow:hidden;transition:opacity 1.4s ease,visibility 0s linear 1.4s}
+#foto.on{opacity:1;visibility:visible;transition:opacity 1.6s ease,visibility 0s}
+#foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.18);filter:blur(14px) brightness(.8)}
+#foto.on img{animation:fotoIn 6.5s cubic-bezier(.22,1,.36,1) forwards}
+#foto.out img{animation:none;transform:scale(1.04);filter:blur(10px) brightness(1.1);transition:transform 1.4s ease,filter 1.4s ease}
+@keyframes fotoIn{0%{transform:scale(1.18);filter:blur(14px) brightness(.8)}25%{filter:blur(0) brightness(1)}100%{transform:scale(1);filter:blur(0) brightness(1)}}
+#foto::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.35) 100%)}
+#foto::after{content:"";position:absolute;inset:16px;z-index:3;pointer-events:none;border:1px solid rgba(230,200,119,.75);box-shadow:inset 0 0 30px rgba(230,200,119,.25);opacity:0}
+#foto.on::after{animation:marcoIn 2s ease 1s forwards}
+@keyframes marcoIn{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#foto img,#foto.on img{animation:none;transform:none;filter:none}}
+
 #music-control{position:fixed;bottom:22px;right:22px;z-index:200;padding:12px 22px;background:var(--marfil);border-radius:50px;display:none;box-shadow:0 10px 25px rgba(0,0,0,.12);cursor:pointer;font-size:10px;font-weight:600;letter-spacing:2px;border:1px solid var(--oro);color:var(--oro-oscuro)}
 #main-content{opacity:0;transition:opacity 1.5s ease}
 .show-content{opacity:1!important}
@@ -129,6 +142,9 @@ input,select,textarea{font-family:inherit}
   </div>
   <button onclick="iniciarApertura()" id="btn-abrir" class="mt-12 px-10 py-3 rounded-full font-semibold tracking-[0.2em] text-xs hover:scale-105 transition-all relative z-10 btn-oro">ABRIR INVITACIÓN</button>
 </div>
+
+<!-- FOTO DE BIENVENIDA -->
+<div id="foto"><img src="assets/1.jpg" alt="Norma"></div>
 
 <main id="main-content" class="hidden">
 <div id="glass">
@@ -193,26 +209,27 @@ input,select,textarea{font-family:inherit}
     <h2 class="rv blur font-cursive text-6xl gold mb-10">Itinerario</h2>
     <div class="tl">
       <div class="tl-row">
-        <div class="tl-ico rv left"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M30 4h4v6h6v4h-6v5l16 12v31H14V31l16-12v-5h-6v-4h6zM28 44v14h8V44a4 4 0 00-8 0z"/></svg></div>
-        <div class="tl-box rv right"><b>Misa</b>1:00 pm</div>
+        <div class="tl-ico rv left"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 6l5 11 12 1-9 8 3 12-11-7-11 7 3-12-9-8 12-1zM18 46h28l-4 14H22z"/></svg></div>
+        <div class="tl-box rv right"><b>Recepción</b>2:30 pm</div>
       </div>
       <div class="tl-row">
-        <div class="tl-box rv left"><b>Recepción</b>2:30 pm</div>
-        <div class="tl-ico rv right"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 6l5 11 12 1-9 8 3 12-11-7-11 7 3-12-9-8 12-1zM18 46h28l-4 14H22z"/></svg></div>
+        <div class="tl-box rv left"><b>Inicia la fiesta</b>3:00 pm</div>
+        <div class="tl-ico rv right"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 4l4 12 12 4-12 4-4 12-4-12-12-4 12-4zM50 36l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5zM13 40l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></div>
       </div>
       <div class="tl-row">
-        <div class="tl-ico rv left"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 4l4 12 12 4-12 4-4 12-4-12-12-4 12-4zM50 36l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5zM13 40l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></div>
-        <div class="tl-box rv right"><b>Inicia la fiesta</b>3:00 pm</div>
+        <div class="tl-ico rv left"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M8 8h20l-1 16a9 9 0 01-8 8v16h8v4H9v-4h8V32a9 9 0 01-8-8zM36 8h20l-1 16a9 9 0 01-8 8v16h8v4H37v-4h8V32a9 9 0 01-8-8zM30 2l2 5-4-2zM34 2l-2 5 4-2z"/></svg></div>
+        <div class="tl-box rv right"><b>Bienvenida</b>3:30 pm</div>
       </div>
       <div class="tl-row">
-        <div class="tl-box rv left"><b>Bienvenida</b>3:30 pm</div>
-        <div class="tl-ico rv right"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M8 8h20l-1 16a9 9 0 01-8 8v16h8v4H9v-4h8V32a9 9 0 01-8-8zM36 8h20l-1 16a9 9 0 01-8 8v16h8v4H37v-4h8V32a9 9 0 01-8-8zM30 2l2 5-4-2zM34 2l-2 5 4-2z"/></svg></div>
+        <div class="tl-box rv left"><b>Los alimentos</b>4:00 pm</div>
+        <div class="tl-ico rv right"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M10 6h3v18h-3zM16 6h3v18h-3zM22 6h3v18h-3zM11 24h12v4H11zM15 28h4v30h-4zM48 6c4 0 6 10 6 20h-5v32h-4V6zM36 14a18 18 0 100 36 18 18 0 000-36zm0 5a13 13 0 110 26 13 13 0 010-26z"/></svg></div>
       </div>
       <div class="tl-row" style="margin-bottom:0">
-        <div class="tl-ico rv left"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M10 6h3v18h-3zM16 6h3v18h-3zM22 6h3v18h-3zM11 24h12v4H11zM15 28h4v30h-4zM48 6c4 0 6 10 6 20h-5v32h-4V6zM36 14a18 18 0 100 36 18 18 0 000-36zm0 5a13 13 0 110 26 13 13 0 010-26z"/></svg></div>
-        <div class="tl-box rv right"><b>Los alimentos</b>4:00 pm</div>
+        <div class="tl-ico rv left"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M32 2v6"/><circle cx="32" cy="30" r="22"/><path d="M10 30h44M14 18h36M14 42h36M32 8v44M22 10c-6 12-6 28 0 40M42 10c6 12 6 28 0 40"/></svg></div>
+        <div class="tl-box rv right"><b>¡Diviértete!</b>5:00 pm a 10:00 pm</div>
       </div>
     </div>
+    <p class="rv up font-name italic text-sm mt-10" style="color:var(--oro-oscuro)">El evento concluye a las 10:00 pm</p>
   </section>
   <div class="divider"></div>
 
@@ -288,21 +305,33 @@ const audio=document.getElementById('invite-music');
 const musicText=document.getElementById('music-text');
 const URL_SCRIPT='https://script.google.com/macros/s/AKfycbw9gZsphHUZHtwBwhxZQ-orpPNw5RVu0r_DicgJss3VsCMWQU-KVJ-Z6vlKC4utsCzEsA/exec';
 const WHATSAPP='525554515936';
-const EVENTO=new Date(2026,11,27,13,0,0);
+const EVENTO=new Date(2026,11,27,14,30,0);
 
 function iniciarApertura(){
   document.getElementById('envelope-wrapper').classList.add('open');
   document.getElementById('btn-abrir').style.display='none';
   audio.play().catch(()=>{});
   document.getElementById('music-control').style.display='flex';
+  const foto=document.getElementById('foto');
   setTimeout(()=>{
+    /* El sobre se desvanece y revela la foto */
+    foto.classList.add('on');
     document.getElementById('overlay').style.opacity='0';
-    document.getElementById('main-content').classList.remove('hidden');
     setTimeout(()=>{
       document.getElementById('overlay').style.display='none';
-      document.getElementById('main-content').classList.add('show-content');
-      document.body.style.overflowY='auto';
-      initObserver();startCountdown();
+      /* La foto se muestra 5 segundos completos */
+      setTimeout(()=>{
+        document.getElementById('main-content').classList.remove('hidden');
+        foto.classList.add('out');
+        setTimeout(()=>{
+          foto.classList.remove('on');
+          document.getElementById('main-content').classList.add('show-content');
+          document.body.style.overflowY='auto';
+          window.scrollTo(0,0);
+          initObserver();startCountdown();
+          setTimeout(()=>{foto.style.display='none'},1600);
+        },80);
+      },5000);
     },1000);
   },1500);
 }
@@ -318,11 +347,11 @@ function initObserver(){
   ['L','M','M','J','V','S','D'].forEach(d=>c.insertAdjacentHTML('beforeend',`<span class="dow">${d}</span>`));
   for(let i=0;i<1;i++)c.insertAdjacentHTML('beforeend','<span></span>');
   for(let d=1;d<=31;d++)c.insertAdjacentHTML('beforeend',`<span class="${d===27?'day27':''}">${d}</span>`);
-  document.getElementById('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Cumpleaños 50 de Norma')+'&dates=20261227T130000/20261227T200000&ctz=America/Mexico_City&location='+encodeURIComponent('Salón de fiestas Centenario, Av. Centenario 367, Nextengo, Azcapotzalco, CDMX')+'&details='+encodeURIComponent('Misa 1:00 pm · Recepción 2:30 pm · Inicio 3:00 pm · Bienvenida 3:30 pm · Alimentos 4:00 pm');
+  document.getElementById('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Cumpleaños 50 de Norma')+'&dates=20261227T143000/20261227T220000&ctz=America/Mexico_City&location='+encodeURIComponent('Salón de fiestas Centenario, Av. Centenario 367, Nextengo, Azcapotzalco, CDMX')+'&details='+encodeURIComponent('Recepción 2:30 pm · Inicio 3:00 pm · Bienvenida 3:30 pm · Alimentos 4:00 pm · Diviértete 5:00 a 10:00 pm · Fin del evento 10:00 pm');
 })();
 
 function descargarICS(){
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Invytia//Cumple 50 Norma//ES','BEGIN:VEVENT','UID:cumple50-norma-20261227@invytia','DTSTAMP:20261212T000000Z','DTSTART;TZID=America/Mexico_City:20261227T130000','DTEND;TZID=America/Mexico_City:20261227T200000','SUMMARY:Cumpleaños 50 de Norma','LOCATION:Salón de fiestas Centenario\\, Av. Centenario 367\\, Nextengo\\, Azcapotzalco\\, CDMX','DESCRIPTION:Misa 1:00 pm / Recepción 2:30 pm / Inicio 3:00 pm / Bienvenida 3:30 pm / Alimentos 4:00 pm','BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Mañana es el cumpleaños 50 de Norma','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Invytia//Cumple 50 Norma//ES','BEGIN:VEVENT','UID:cumple50-norma-20261227@invytia','DTSTAMP:20261212T000000Z','DTSTART;TZID=America/Mexico_City:20261227T143000','DTEND;TZID=America/Mexico_City:20261227T220000','SUMMARY:Cumpleaños 50 de Norma','LOCATION:Salón de fiestas Centenario\\, Av. Centenario 367\\, Nextengo\\, Azcapotzalco\\, CDMX','DESCRIPTION:Recepción 2:30 pm / Inicio 3:00 pm / Bienvenida 3:30 pm / Alimentos 4:00 pm / Diviértete 5:00 a 10:00 pm / Fin del evento 10:00 pm','BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Mañana es el cumpleaños 50 de Norma','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
   a.download='Cumple50-Norma.ics';a.click();
